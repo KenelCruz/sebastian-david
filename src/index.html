@@ -1,13 +1,137 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>SebastianDavid</title>
+  <title>Primer Cumpleaños de Sebastián David 👑✨</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Invitación al primer cumpleaños de Sebastián David - 28 de Febrero, 4:30 PM">
+  <meta name="theme-color" content="#0a1628">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'confetti-fall': 'confetti-fall 4s linear forwards',
+            'twinkle': 'twinkle 3s ease-in-out infinite',
+            'slide-down': 'slide-down 0.8s ease-out',
+            'fade-in-up': 'fade-in-up 0.8s ease-out',
+            'zoom-in': 'zoom-in 0.8s ease-out',
+            'float-crown': 'float-crown 4s ease-in-out infinite',
+            'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+            'text-shimmer': 'text-shimmer 3s ease-in-out infinite',
+            'shine-sweep': 'shine-sweep 3s ease-in-out infinite',
+            'bounce-soft': 'bounce-soft 2s ease-in-out infinite',
+            'scroll-down': 'scroll-down 2s ease-in-out infinite',
+            'pulse-slow': 'pulse-slow 3s ease-in-out infinite',
+            'spin-slow': 'spin-slow 8s linear infinite',
+            'slide-up': 'slide-up 0.8s ease-out',
+            'pulse-number': 'pulse-number 1s ease-in-out infinite',
+            'shine-progress': 'shine-progress 2s ease-in-out infinite',
+            'slide-in-left': 'slide-in-left 0.8s ease-out',
+            'slide-in-right': 'slide-in-right 0.8s ease-out',
+            'bounce-pin': 'bounce-pin 2s ease-in-out infinite',
+            'gift-float': 'gift-float 3s ease-in-out infinite',
+            'heart-beat': 'heart-beat 1.5s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&family=Quicksand:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Favicon (opcional) -->
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .cursive-elegant {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+    }
+
+    .app-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0a1628 100%);
+      z-index: 9999;
+    }
+
+    .loader-crown {
+      width: 80px;
+      height: 80px;
+      animation: spin 2s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      color: #fbbf24;
+      font-size: 1.2rem;
+      margin-top: 20px;
+      text-align: center;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    /* Fleur-de-lis floating elements */
+    .fleur-de-lis {
+      display: inline-block;
+      color: #d4af37;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+    }
+  </style>
 </head>
 <body>
+  <!-- Loader mientras carga la aplicación -->
+  <div class="app-loader" id="appLoader">
+    <div style="text-align: center;">
+      <div class="loader-crown">👑</div>
+      <div class="loader-text">Cargando invitación imperial...</div>
+    </div>
+  </div>
+
+  <!-- Componente principal de Angular -->
   <app-root></app-root>
+
+  <script>
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const loader = document.getElementById('appLoader');
+        if (loader) {
+          loader.style.opacity = '0';
+          loader.style.transition = 'opacity 0.5s ease-out';
+          setTimeout(function() {
+            loader.style.display = 'none';
+          }, 500);
+        }
+      }, 1000);
+    });
+  </script>
 </body>
 </html>
